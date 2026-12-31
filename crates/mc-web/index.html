@@ -121,6 +121,8 @@ header h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
   border: none; background: none; padding: 4px 2px; color: var(--accent);
   text-decoration: underline; text-underline-offset: 3px;
 }
+.title-links { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+#visits { color: var(--muted); font-size: 13px; }
 dialog {
   max-width: min(560px, calc(100vw - 32px));
   border: 1px solid var(--border); border-radius: 10px;
@@ -243,7 +245,11 @@ footer a { color: var(--accent); }
   <header>
     <div class="title-row">
       <h1>Model Checker</h1>
-      <button id="about-open" class="link-button">About</button>
+      <div class="title-links">
+        <button id="about-open" class="link-button">About</button>
+        <a id="visits" href="https://hsauro-modelchecker.goatcounter.com" target="_blank"
+           rel="noopener" title="Visits to this page, counted by GoatCounter" hidden></a>
+      </div>
     </div>
     <div class="intro">
       <p>Model Checker finds mistakes in kinetic (ODE) models written in SBML. Simulators will
@@ -353,6 +359,10 @@ footer a { color: var(--accent); }
      WebAssembly. Version <span id="about-version"></span>.</p>
   <p>Source code, the command-line tool, and issue tracker:
      <a href="https://github.com/sys-bio/ModelChecker">github.com/sys-bio/ModelChecker</a>.</p>
+  <h3>Privacy</h3>
+  <p>Visits to this page are counted with
+     <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>,
+     which uses no cookies and collects no personal data.</p>
   <h3>Funding</h3>
   <p>This work was supported by NIH Biomedical Imaging and Bioengineering award
      P41 EB023912 through HMS at the Center for Reproducible Biomedical Modeling,
@@ -790,6 +800,41 @@ footer a { color: var(--accent); }
     a.click();
     URL.revokeObjectURL(a.href);
   };
+})();
+</script>
+
+<!-- Visit counter: GoatCounter (hsauro-modelchecker.goatcounter.com), without
+     cookies. Only the published page loads its script and reads the count, so
+     local builds and copies hosted elsewhere neither count nor show one. The
+     script is pinned: a new version of it needs a new integrity hash. -->
+<script>
+(function () {
+  "use strict";
+  if (location.hostname !== "sys-bio.github.io" ||
+      !location.pathname.startsWith("/ModelChecker/")) return;
+  const site = "https://hsauro-modelchecker.goatcounter.com";
+  const goat = document.createElement("script");
+  goat.async = true;
+  goat.src = "https://gc.zgo.at/count.v5.js";
+  goat.integrity = "sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ";
+  goat.crossOrigin = "anonymous";
+  goat.setAttribute("data-goatcounter", site + "/count");
+  document.body.appendChild(goat);
+
+  // The site's total, not this page's own count, which lags well behind it;
+  // the site counts only this page. The count is text such as "1,234". If it
+  // cannot be read (blocked, or the site's visitor counter setting is off),
+  // the link stays hidden.
+  fetch(site + "/counter/TOTAL.json")
+    .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+    .then(({ count }) => {
+      const n = String(count ?? "").trim();
+      if (!/[1-9]/.test(n)) return;
+      const link = document.getElementById("visits");
+      link.textContent = n === "1" ? "1 visit" : n + " visits";
+      link.hidden = false;
+    })
+    .catch(() => {});
 })();
 </script>
 </body>

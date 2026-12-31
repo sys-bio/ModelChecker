@@ -266,6 +266,16 @@ Pushing to `main` builds and deploys the page to GitHub Pages
 (`.github/workflows/ci.yml`). This needs a one-time setting on GitHub:
 Settings -> Pages -> Source: GitHub Actions.
 
+Visits to the published page are counted with
+[GoatCounter](https://www.goatcounter.com), which uses no cookies and collects
+no personal data. The total is shown at the right end of the page header and
+links to the [dashboard](https://hsauro-modelchecker.goatcounter.com). Only the
+page at `sys-bio.github.io/ModelChecker/` loads the GoatCounter script and
+reads the count, so local builds and copies hosted elsewhere do neither. The
+count needs the site's "allow using the visitor counter" setting; if it cannot
+be read, nothing is shown. The script is pinned with an integrity hash in
+`crates/mc-web/index.html`; a new version of it needs a new hash.
+
 ## Citing
 
 A short report describing version 1.0.0 is archived on Zenodo:
